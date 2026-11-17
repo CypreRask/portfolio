@@ -1,0 +1,9 @@
+{
+  "brokenImages": [],
+  "height": 960,
+  "metrics": "{\"fcpMs\":408,\"lcpMs\":408,\"cls\":0.00019647939750692522,\"longTasks\":1,\"maxLongTaskMs\":114}",
+  "overflow": false,
+  "render": "{\"points\":42000,\"frames\":60,\"fps\":46.8,\"meanSubmitMs\":0.072,\"dpr\":1}",
+  "state": "running",
+  "width": 1440
+}

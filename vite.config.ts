@@ -1,16 +1,15 @@
-import path from "path"
-import react from "@vitejs/plugin-react"
-import { defineConfig } from "vite"
-import { inspectAttr } from 'kimi-plugin-inspect-react'
+import path from "path";
+import react from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
 
 // https://vite.dev/config/
 export default defineConfig({
   base: "/portfolio/",
-  plugins: [inspectAttr(), react()],
+  plugins: [react()],
   server: {
-    port: 5190,
+    port: 5194,
     strictPort: true,
-    host: true,
+    host: "127.0.0.1",
   },
   resolve: {
     alias: {
