@@ -14,7 +14,6 @@ import {
   Maximize2,
   Menu,
   Moon,
-  Sparkles,
   Sun,
   X,
 } from 'lucide-react';
@@ -25,16 +24,12 @@ import {
   secondaryWorks,
   skillPillars,
   timelineItems,
-  type CaseSlug,
-  type SecondaryWork,
   type VisualAsset,
 } from '@/data/vitrineData';
 import { usePortfolioState } from '@/hooks/usePortfolioState';
-import { BackgroundGrid, NetworkBackground } from '@/components/ui-custom/Background';
+import { Univers } from '@/components/Univers';
 import { GlassCard } from '@/components/ui-custom/GlassCard';
 import { CaseStudyView } from '@/components/CaseStudyView';
-
-type FilterDomain = 'all' | SecondaryWork['domain'];
 
 const pillarIcons = {
   dna: Dna,
@@ -44,13 +39,9 @@ const pillarIcons = {
   compass: Compass,
 };
 
-const CASE_STUDIES_ENABLED = false;
-
 export function App() {
   const { lang, setLang, activeCase, openCase, closeCase, theme, toggleTheme } =
     usePortfolioState();
-  const [showcaseSlug, setShowcaseSlug] = useState<CaseSlug>('noepora');
-  const [domainFilter, setDomainFilter] = useState<FilterDomain>('all');
   const [secondaryLightbox, setSecondaryLightbox] = useState<VisualAsset | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -64,18 +55,9 @@ export function App() {
   }, [secondaryLightbox]);
 
   const t = copy[lang];
-  // Case studies are kept in code but hidden in this simplified version.
-  const activeProject = CASE_STUDIES_ENABLED && activeCase
+  const activeProject = activeCase
     ? mainProjects.find((p) => p.slug === activeCase) ?? null
     : null;
-  const showcaseProject =
-    mainProjects.find((p) => p.slug === showcaseSlug) ?? mainProjects[0];
-
-  const filteredSecondary =
-    domainFilter === 'all'
-      ? secondaryWorks
-      : secondaryWorks.filter((w) => w.domain === domainFilter);
-
   const navItems = [
     { href: '#projects', label: t.nav.projects },
     { href: '#skills', label: t.nav.skills },
@@ -97,11 +79,9 @@ export function App() {
 
   return (
     <div className="relative min-h-screen flex flex-col">
-      <BackgroundGrid />
-
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-primary focus:text-primary-foreground focus:text-sm focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-[3px] focus:bg-primary focus:text-primary-foreground focus:text-sm focus:font-medium"
       >
         {t.skip}
       </a>
@@ -119,11 +99,9 @@ export function App() {
                   if (activeProject) closeCase();
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="flex items-center gap-2.5 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
+                className="flex items-center gap-2.5 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-[3px]"
               >
-                <div className="hidden sm:flex w-9 h-9 rounded-xl bg-primary/15 items-center justify-center flex-shrink-0">
-                  <Dna className="w-5 h-5 text-primary" aria-hidden="true" />
-                </div>
+                <img src={`${import.meta.env.BASE_URL}images/tete.png`} width={36} height={36} alt="" className="pixel hidden sm:block w-9 h-9 flex-shrink-0" />
                 <div className="min-w-0">
                   <span className="font-semibold text-sm sm:text-base whitespace-nowrap block leading-tight">
                     Mathis Steinmann
@@ -146,7 +124,7 @@ export function App() {
                       e.preventDefault();
                       scrollTo(item.href);
                     }}
-                    className="px-3 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
+                    className="px-3 py-2 rounded-[3px] text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
                   >
                     {item.label}
                   </a>
@@ -157,7 +135,7 @@ export function App() {
                 <div
                   role="group"
                   aria-label={lang === 'fr' ? 'Langue' : 'Language'}
-                  className="inline-flex rounded-lg border border-border p-0.5 bg-muted/40"
+                  className="inline-flex rounded-[3px] border border-border p-0.5 bg-muted/40"
                 >
                   {(['fr', 'en'] as const).map((code) => (
                     <button
@@ -165,7 +143,7 @@ export function App() {
                       type="button"
                       onClick={() => setLang(code)}
                       aria-pressed={lang === code}
-                      className={`min-w-[36px] min-h-[34px] px-2 rounded-md font-mono text-xs font-medium uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                      className={`min-w-[36px] min-h-[34px] px-2 rounded-[3px] font-mono text-xs font-medium uppercase transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                         lang === code
                           ? 'bg-primary text-primary-foreground'
                           : 'text-muted-foreground hover:text-foreground'
@@ -188,7 +166,7 @@ export function App() {
                       ? 'Passer en mode sombre'
                       : 'Switch to dark mode'
                   }
-                  className="min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
+                  className="min-w-[44px] min-h-[44px] rounded-[3px] flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
                 >
                   {theme === 'dark' ? (
                     <Sun className="w-4 h-4" aria-hidden="true" />
@@ -202,7 +180,7 @@ export function App() {
                   onClick={() => setMobileOpen((prev) => !prev)}
                   aria-expanded={mobileOpen}
                   aria-label={lang === 'fr' ? 'Ouvrir le menu' : 'Toggle menu'}
-                  className="md:hidden min-w-[44px] min-h-[44px] rounded-xl flex items-center justify-center text-foreground hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="md:hidden min-w-[44px] min-h-[44px] rounded-[3px] flex items-center justify-center text-foreground hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   {mobileOpen ? (
                     <X className="w-5 h-5" aria-hidden="true" />
@@ -226,7 +204,7 @@ export function App() {
                       e.preventDefault();
                       scrollTo(item.href);
                     }}
-                    className="min-h-[44px] px-3 rounded-lg flex items-center text-sm font-medium hover:bg-muted/60"
+                    className="min-h-[44px] px-3 rounded-[3px] flex items-center text-sm font-medium hover:bg-muted/60"
                   >
                     {item.label}
                   </a>
@@ -248,188 +226,56 @@ export function App() {
           />
         ) : (
           <>
-            {/* Hero Vitrine */}
-            <section
-              id="hero"
-              className="relative min-h-[90vh] flex items-center overflow-hidden pt-28 pb-16 px-4 sm:px-6"
-            >
-              <NetworkBackground />
+            <section id="hero" className="max-w-6xl mx-auto px-4 sm:px-6 pt-28 pb-14">
+              <div className="grid lg:grid-cols-12 gap-x-10 gap-y-5 items-end mb-8">
+                <div className="lg:col-span-5">
+                  <h1 className="font-pixel text-5xl sm:text-6xl leading-[0.95]">{t.hero.name}</h1>
+                  <p className="text-sm text-muted-foreground mt-3">{t.hero.badge}</p>
+                </div>
 
-              <div className="relative z-10 max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-10 items-center">
-                <div className="lg:col-span-6 space-y-6">
-                  <GlassCard className="inline-flex items-center gap-2 px-4 py-2" hover={false}>
-                    <Sparkles className="w-4 h-4 text-amber-500 flex-shrink-0" aria-hidden="true" />
-                    <span className="text-xs sm:text-sm font-medium">{t.hero.badge}</span>
-                  </GlassCard>
-
-                  <div className="space-y-2">
-                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06]">
-                      {t.hero.name}
-                    </h1>
-                    <p className="text-sm sm:text-base text-primary font-medium">
-                      {t.hero.option}
-                    </p>
-                  </div>
-
-                  <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-[54ch]">
-                    {t.hero.lead}
-                  </p>
-
-                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                <div className="lg:col-span-7 space-y-5">
+                  <p className="text-lg sm:text-xl leading-relaxed max-w-[58ch]">{t.hero.lead}</p>
+                  <div className="flex flex-wrap items-center gap-3">
                     <a
                       href="#projects"
                       onClick={(e) => {
                         e.preventDefault();
                         scrollTo('#projects');
                       }}
-                      className="btn-shine inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary transition-opacity"
+                      className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[3px] bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary transition-opacity"
                     >
                       {t.hero.ctaProjects}
                       <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </a>
-
                     <a
                       href={contactLinks.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl glass text-sm font-medium hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
+                      className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-[3px] glass text-sm font-medium hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
                     >
                       <Github className="w-4 h-4" aria-hidden="true" />
                       {t.hero.ctaGithub}
                     </a>
-
                     <a
                       href={contactLinks.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl glass text-sm font-medium hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
+                      className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-[3px] glass text-sm font-medium hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
                     >
                       <Linkedin className="w-4 h-4" aria-hidden="true" />
                       {t.hero.ctaLinkedin}
                     </a>
                   </div>
-
-                  <div className="grid grid-cols-3 gap-4 pt-3 border-t border-border/50 max-w-md">
-                    <div>
-                      <div className="text-sm sm:text-base font-bold text-foreground">Bio-info · L3</div>
-                      <div className="text-xs text-muted-foreground">
-                        {lang === 'fr' ? 'Université Côte d’Azur' : 'Université Côte d’Azur'}
-                      </div>
-                    </div>
-                    <div>
-                      <div className="text-sm sm:text-base font-bold text-foreground">Inria · STARS</div>
-                      <div className="text-xs text-muted-foreground">
-                        {lang === 'fr' ? 'Vision par ordinateur' : 'Computer vision'}
-                      </div>
-                    </div>
-                    <div>
-                      <div className="text-sm sm:text-base font-bold text-foreground">Web & IoT</div>
-                      <div className="text-xs text-muted-foreground">
-                        {lang === 'fr' ? 'Démos & capteurs' : 'Live apps & sensors'}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Visual Glass Showcase with subtle orbital aura */}
-                <div className="lg:col-span-6 relative">
-                  <div
-                    aria-hidden="true"
-                    className="hidden lg:block absolute -inset-8 pointer-events-none"
-                  >
-                    <div className="w-full h-full rounded-full border border-dashed border-primary/20 animate-orbit-slow" />
-                    <div className="absolute inset-6 rounded-full border border-dashed border-amber-500/20 animate-orbit-reverse" />
-                  </div>
-
-                  <GlassCard
-                    className="p-3 sm:p-4"
-                    glow={showcaseProject.glow}
-                    hover={false}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-3">
-                      <span className="text-xs font-mono text-muted-foreground">
-                        {t.hero.showcaseLabel}
-                      </span>
-                      <div
-                        role="tablist"
-                        aria-label={t.hero.showcaseLabel}
-                        className="flex flex-wrap gap-1"
-                      >
-                        {mainProjects.map((p) => (
-                          <button
-                            key={p.slug}
-                            role="tab"
-                            type="button"
-                            aria-selected={showcaseSlug === p.slug}
-                            onClick={() => setShowcaseSlug(p.slug)}
-                            className={`min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                              showcaseSlug === p.slug
-                                ? 'bg-primary text-primary-foreground'
-                                : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
-                            }`}
-                          >
-                            {p.slug === 'noepora'
-                              ? 'Noépora'
-                              : p.slug === 'humuscope'
-                              ? 'Humuscope'
-                              : 'SmartHive'}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setSecondaryLightbox(showcaseProject.cover)}
-                      aria-label={`${lang === 'fr' ? 'Agrandir' : 'Enlarge'} : ${showcaseProject.title[lang]}`}
-                      className="group relative block w-full rounded-xl overflow-hidden border border-border bg-black/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                    >
-                      <img
-                        src={showcaseProject.cover.src}
-                        width={showcaseProject.cover.width}
-                        height={showcaseProject.cover.height}
-                        alt={showcaseProject.cover.alt[lang]}
-                        className="w-full h-56 sm:h-72 object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                      />
-                    </button>
-
-                    <div className="pt-3.5 px-1 flex flex-wrap items-start justify-between gap-3">
-                      <div className="min-w-0 flex-1">
-                        <div className="text-sm font-semibold leading-snug">
-                          {showcaseProject.title[lang]}
-                        </div>
-                        <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
-                          {showcaseProject.subtitle[lang]}
-                        </p>
-                      </div>
-
-                      <div className="flex items-center gap-2 flex-shrink-0">
-                        {showcaseProject.links[0] && (
-                          <a
-                            href={showcaseProject.links[0].url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 min-h-[40px] px-3 py-1.5 rounded-lg border border-border text-xs font-medium hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
-                          >
-                            {showcaseProject.links[0].kind === 'github' ? (
-                              <Github className="w-3.5 h-3.5" aria-hidden="true" />
-                            ) : (
-                              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                            )}
-                            <span className="hidden sm:inline">{showcaseProject.links[0].label[lang]}</span>
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </GlassCard>
                 </div>
               </div>
+
+              <Univers lang={lang} onCase={openCase} onAnchor={scrollTo} />
             </section>
 
             {/* Main Projects */}
             <section id="projects" className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
               <div className="max-w-2xl mb-10">
-                <h2 className="text-3xl sm:text-4xl font-bold mb-3">{t.projects.title}</h2>
+                <h2 className="font-pixel text-4xl sm:text-5xl mb-3">{t.projects.title}</h2>
                 <p className="text-muted-foreground">{t.projects.intro}</p>
               </div>
 
@@ -443,8 +289,8 @@ export function App() {
                     <div>
                       <button
                         type="button"
-                        onClick={() => setSecondaryLightbox(project.cover)}
-                        aria-label={`${lang === 'fr' ? 'Agrandir' : 'Enlarge'} : ${project.title[lang]}`}
+                        onClick={() => openCase(project.slug)}
+                        aria-label={`${t.projects.readStory} : ${project.title[lang]}`}
                         className="group relative block w-full overflow-hidden border-b border-border bg-black/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         <img
@@ -464,7 +310,7 @@ export function App() {
                               type="button"
                               onClick={() => setSecondaryLightbox(img)}
                               aria-label={img.alt[lang]}
-                              className="flex-1 overflow-hidden rounded-lg border border-border bg-black/10 hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
+                              className="flex-1 overflow-hidden rounded-[3px] border border-border bg-black/10 hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
                             >
                               <img
                                 src={img.src}
@@ -483,9 +329,9 @@ export function App() {
                             {project.tag[lang]}
                           </span>
                           <span
-                            className={`text-xs font-medium px-2.5 py-0.5 rounded-full ${
+                            className={`text-xs font-medium px-2.5 py-0.5 rounded-[3px] ${
                               project.glow === 'chlorophyll'
-                                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                                ? 'bg-primary/15 text-primary'
                                 : 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
                             }`}
                           >
@@ -506,13 +352,21 @@ export function App() {
                     </div>
 
                     <div className="p-5 sm:p-6 pt-0 flex flex-wrap gap-2.5">
+                      <button
+                        type="button"
+                        onClick={() => openCase(project.slug)}
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-[3px] bg-primary text-primary-foreground text-xs sm:text-sm font-semibold hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary transition-opacity"
+                      >
+                        {t.projects.readStory}
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
                       {project.links.map((link) => (
                         <a
                           key={link.url}
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-xl border border-border text-xs sm:text-sm font-medium hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
+                          className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-[3px] border border-border text-xs sm:text-sm font-medium hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
                         >
                           {link.kind === 'github' ? (
                             <Github className="w-3.5 h-3.5" aria-hidden="true" />
@@ -530,51 +384,22 @@ export function App() {
               {/* Secondary Works */}
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
                 <div className="max-w-2xl">
-                  <h2 className="text-2xl sm:text-3xl font-bold mb-2">
+                  <h2 className="font-pixel text-3xl sm:text-4xl mb-2">
                     {t.projects.secondaryTitle}
                   </h2>
                   <p className="text-sm sm:text-base text-muted-foreground">
                     {t.projects.secondaryIntro}
                   </p>
                 </div>
-
-                <div
-                  role="group"
-                  aria-label={lang === 'fr' ? 'Filtrer les réalisations' : 'Filter projects'}
-                  className="flex flex-wrap gap-2"
-                >
-                  {(
-                    [
-                      { id: 'all', label: t.projects.filters.all },
-                      { id: 'software', label: t.projects.filters.software },
-                      { id: 'hardware', label: t.projects.filters.hardware },
-                      { id: 'pedagogy', label: t.projects.filters.pedagogy },
-                    ] as const
-                  ).map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      aria-pressed={domainFilter === item.id}
-                      onClick={() => setDomainFilter(item.id)}
-                      className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
-                        domainFilter === item.id
-                          ? 'bg-primary text-primary-foreground'
-                          : 'glass text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-6">
-                {filteredSecondary.map((work) => {
+                {secondaryWorks.map((work) => {
                   return (
-                    <GlassCard key={work.id} className="p-5 sm:p-6 flex flex-col justify-between gap-4">
+                    <GlassCard key={work.id} id={work.id} className="scroll-mt-24 p-5 sm:p-6 flex flex-col justify-between gap-4">
                       <div className="space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400">
+                          <span className="text-xs font-medium px-2.5 py-0.5 rounded-[3px] bg-amber-500/15 text-amber-700 dark:text-amber-400">
                             {work.statusLabel[lang]}
                           </span>
                           <span className="text-xs text-muted-foreground">{work.role[lang]}</span>
@@ -594,7 +419,7 @@ export function App() {
 
                       <div className="mt-auto space-y-4">
                         {work.image && !work.gallery?.length && (
-                          <figure className="rounded-xl overflow-hidden border border-border bg-black/25">
+                          <figure className="rounded-[3px] overflow-hidden border border-border bg-black/25">
                             <button
                               type="button"
                               onClick={() => setSecondaryLightbox(work.image!)}
@@ -609,7 +434,7 @@ export function App() {
                                 alt={work.image.alt[lang]}
                                 className="w-full h-52 sm:h-56 object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                               />
-                              <span className="absolute bottom-2.5 right-2.5 inline-flex items-center justify-center w-7 h-7 rounded-lg bg-black/65 text-white opacity-80 group-hover:opacity-100 transition-opacity">
+                              <span className="absolute bottom-2.5 right-2.5 inline-flex items-center justify-center w-7 h-7 rounded-[3px] bg-black/65 text-white opacity-80 group-hover:opacity-100 transition-opacity">
                                 <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
                               </span>
                             </button>
@@ -622,7 +447,7 @@ export function App() {
                         {work.image && work.gallery && work.gallery.length > 0 && (
                           <div className="grid grid-cols-2 gap-2.5">
                             {[work.image, ...work.gallery].map((img) => (
-                              <figure key={img.src} className="rounded-xl overflow-hidden border border-border bg-black/25 flex flex-col">
+                              <figure key={img.src} className="rounded-[3px] overflow-hidden border border-border bg-black/25 flex flex-col">
                                 <button
                                   type="button"
                                   onClick={() => setSecondaryLightbox(img)}
@@ -637,7 +462,7 @@ export function App() {
                                     alt={img.alt[lang]}
                                     className="w-full h-52 sm:h-56 object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                                   />
-                                  <span className="absolute bottom-2 right-2 inline-flex items-center justify-center w-6 h-6 rounded-lg bg-black/65 text-white opacity-80 group-hover:opacity-100 transition-opacity">
+                                  <span className="absolute bottom-2 right-2 inline-flex items-center justify-center w-6 h-6 rounded-[3px] bg-black/65 text-white opacity-80 group-hover:opacity-100 transition-opacity">
                                     <Maximize2 className="w-3 h-3" aria-hidden="true" />
                                   </span>
                                 </button>
@@ -654,7 +479,7 @@ export function App() {
                           {work.stack?.map((tag) => (
                             <span
                               key={tag}
-                              className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-muted text-muted-foreground"
+                              className="font-mono text-[11px] px-2 py-0.5 rounded-[3px] bg-muted text-muted-foreground"
                             >
                               {tag}
                             </span>
@@ -668,7 +493,7 @@ export function App() {
                               href={link.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 min-h-[36px] px-3 py-1 rounded-lg border border-border text-xs font-medium hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
+                              className="inline-flex items-center gap-1 min-h-[36px] px-3 py-1 rounded-[3px] border border-border text-xs font-medium hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
                             >
                               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                               {link.label[lang]}
@@ -688,17 +513,17 @@ export function App() {
                   aria-modal="true"
                   aria-label={secondaryLightbox.alt[lang]}
                   onClick={() => setSecondaryLightbox(null)}
-                  className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+                  className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 sm:p-8"
                 >
                   <div
                     onClick={(e) => e.stopPropagation()}
-                    className="relative max-w-4xl w-full rounded-2xl overflow-hidden bg-[#0e1319] border border-white/15 shadow-2xl"
+                    className="relative max-w-4xl w-full rounded-[3px] overflow-hidden bg-[#0e1319] border border-white/15 shadow-2xl"
                   >
                     <button
                       type="button"
                       onClick={() => setSecondaryLightbox(null)}
                       aria-label={lang === 'fr' ? 'Fermer l’aperçu' : 'Close preview'}
-                      className="absolute top-3 right-3 z-10 min-w-[44px] min-h-[44px] rounded-xl bg-black/70 text-white flex items-center justify-center hover:bg-black/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      className="absolute top-3 right-3 z-10 min-w-[44px] min-h-[44px] rounded-[3px] bg-black/70 text-white flex items-center justify-center hover:bg-black/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                       <X className="w-5 h-5" aria-hidden="true" />
                     </button>
@@ -718,26 +543,38 @@ export function App() {
             {/* Skills & AI approach */}
             <section id="skills" className="max-w-6xl mx-auto px-4 sm:px-6 py-20 border-t border-border/60">
               <div className="max-w-2xl mb-10">
-                <h2 className="text-3xl sm:text-4xl font-bold mb-3">{t.skills.title}</h2>
+                <h2 className="font-pixel text-4xl sm:text-5xl mb-3">{t.skills.title}</h2>
                 <p className="text-muted-foreground">{t.skills.intro}</p>
               </div>
 
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {skillPillars.map((pillar, i) => {
+                {skillPillars.map((pillar) => {
                   const Icon = pillarIcons[pillar.icon];
                   return (
                     <GlassCard
                       key={pillar.id}
-                      glow={i % 2 === 0 ? 'chlorophyll' : 'amber'}
-                      className="p-5 sm:p-6 space-y-3"
+                      hover={false}
+                      className="p-5 sm:p-6 flex flex-col gap-3"
                     >
-                      <div className="w-11 h-11 rounded-xl bg-primary/15 flex items-center justify-center">
-                        <Icon className="w-5 h-5 text-primary" aria-hidden="true" />
-                      </div>
-                      <h3 className="text-lg font-semibold">{pillar.title[lang]}</h3>
+                      <h3 className="text-lg font-semibold flex items-center gap-2.5">
+                        <Icon className="w-5 h-5 text-primary flex-shrink-0" aria-hidden="true" />
+                        {pillar.title[lang]}
+                      </h3>
                       <p className="text-sm text-muted-foreground leading-relaxed">
                         {pillar.summary[lang]}
                       </p>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          pillar.proof.case
+                            ? openCase(pillar.proof.case)
+                            : scrollTo(pillar.proof.anchor ?? '#projects')
+                        }
+                        className="mt-auto self-start inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-primary underline underline-offset-4 decoration-2 decoration-primary/40 hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      >
+                        {pillar.proof.label[lang]}
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
                     </GlassCard>
                   );
                 })}
@@ -747,7 +584,7 @@ export function App() {
             {/* Background */}
             <section id="background" className="max-w-6xl mx-auto px-4 sm:px-6 py-20 border-t border-border/60">
               <div className="max-w-2xl mb-10">
-                <h2 className="text-3xl sm:text-4xl font-bold mb-3">{t.background.title}</h2>
+                <h2 className="font-pixel text-4xl sm:text-5xl mb-3">{t.background.title}</h2>
                 <p className="text-muted-foreground">{t.background.intro}</p>
               </div>
 
@@ -772,7 +609,7 @@ export function App() {
               <GlassCard className="p-6 sm:p-8" glow="chlorophyll" hover={false}>
                 <div className="grid lg:grid-cols-12 gap-8 items-center">
                   <div className="lg:col-span-4 space-y-3">
-                    <h2 className="text-3xl font-bold">{t.contact.title}</h2>
+                    <h2 className="font-pixel text-4xl sm:text-5xl">{t.contact.title}</h2>
                     <p className="text-sm sm:text-base text-muted-foreground">
                       {t.contact.intro}
                     </p>
@@ -785,9 +622,9 @@ export function App() {
                   <div className="lg:col-span-8 grid sm:grid-cols-2 lg:grid-cols-12 gap-4">
                     <a
                       href={`mailto:${contactLinks.email}`}
-                      className="sm:col-span-2 lg:col-span-5 rounded-xl border border-border p-4 bg-muted/30 hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
+                      className="sm:col-span-2 lg:col-span-5 rounded-[3px] border border-border p-4 bg-muted/30 hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
                     >
-                      <Mail className="w-5 h-5 text-emerald-500 mb-2.5" aria-hidden="true" />
+                      <Mail className="w-5 h-5 text-primary mb-2.5" aria-hidden="true" />
                       <div className="text-xs text-muted-foreground">Email</div>
                       <div className="text-xs sm:text-sm font-medium mt-1 break-words">
                         {contactLinks.email}
@@ -798,7 +635,7 @@ export function App() {
                       href={contactLinks.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="lg:col-span-4 rounded-xl border border-border p-4 bg-muted/30 hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
+                      className="lg:col-span-4 rounded-[3px] border border-border p-4 bg-muted/30 hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
                     >
                       <Github className="w-5 h-5 mb-2.5" aria-hidden="true" />
                       <div className="text-xs text-muted-foreground">GitHub</div>
@@ -811,7 +648,7 @@ export function App() {
                       href={contactLinks.linkedin}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="lg:col-span-3 rounded-xl border border-border p-4 bg-muted/30 hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
+                      className="lg:col-span-3 rounded-[3px] border border-border p-4 bg-muted/30 hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
                     >
                       <Linkedin className="w-5 h-5 text-blue-500 mb-2.5" aria-hidden="true" />
                       <div className="text-xs text-muted-foreground">LinkedIn</div>
@@ -827,8 +664,9 @@ export function App() {
         )}
       </main>
 
-      <footer className="relative z-10 border-t border-border/60 py-6 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-muted-foreground">
+      <div aria-hidden="true" className="sol mt-6" />
+      <footer className="relative z-10 py-6 bg-[#58505a] text-white px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
           <span>© 2026 Mathis Steinmann</span>
           <span>{t.contact.footer}</span>
         </div>
