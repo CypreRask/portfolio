@@ -67,7 +67,7 @@ export function CaseStudyView({ project, lang, onBack, onSelect }: CaseStudyView
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[3px] glass text-sm font-medium hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
+          className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl glass text-sm font-medium hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           {t.back}
@@ -76,10 +76,10 @@ export function CaseStudyView({ project, lang, onBack, onSelect }: CaseStudyView
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[3px] glass text-sm font-medium hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
+          className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl glass text-sm font-medium hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors"
         >
           {copied ? (
-            <Check className="w-4 h-4 text-primary" aria-hidden="true" />
+            <Check className="w-4 h-4 text-emerald-500" aria-hidden="true" />
           ) : (
             <Copy className="w-4 h-4" aria-hidden="true" />
           )}
@@ -91,9 +91,9 @@ export function CaseStudyView({ project, lang, onBack, onSelect }: CaseStudyView
       <GlassCard className="p-6 sm:p-8 mb-8" glow={project.glow} hover={false}>
         <div className="flex flex-wrap items-center gap-2.5 mb-3">
           <span
-            className={`text-xs font-medium px-2.5 py-1 rounded-[3px] ${
+            className={`text-xs font-medium px-2.5 py-1 rounded-full ${
               project.glow === 'chlorophyll'
-                ? 'bg-primary/15 text-primary'
+                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
                 : 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
             }`}
           >
@@ -104,7 +104,7 @@ export function CaseStudyView({ project, lang, onBack, onSelect }: CaseStudyView
           </span>
         </div>
 
-        <h1 className="font-pixel text-4xl sm:text-5xl leading-none mb-3">
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
           {project.title[lang]}
         </h1>
         <p className="text-base sm:text-lg text-muted-foreground max-w-3xl leading-relaxed">
@@ -119,7 +119,7 @@ export function CaseStudyView({ project, lang, onBack, onSelect }: CaseStudyView
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-[3px] bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary transition-opacity"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary transition-opacity"
               >
                 {link.kind === 'github' ? (
                   <Github className="w-4 h-4" aria-hidden="true" />
@@ -151,7 +151,7 @@ export function CaseStudyView({ project, lang, onBack, onSelect }: CaseStudyView
                   alt={project.cover.alt[lang]}
                   className="w-full h-72 sm:h-80 object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                 />
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] bg-black/65 text-white text-xs opacity-80 group-hover:opacity-100 transition-opacity">
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/65 text-white text-xs opacity-80 group-hover:opacity-100 transition-opacity">
                   <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
                   {lang === 'fr' ? 'Agrandir' : 'Enlarge'}
                 </span>
@@ -181,7 +181,7 @@ export function CaseStudyView({ project, lang, onBack, onSelect }: CaseStudyView
                         alt={img.alt[lang]}
                         className="w-full h-36 sm:h-40 object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       />
-                      <span className="absolute bottom-2.5 right-2.5 inline-flex items-center justify-center w-7 h-7 rounded-[3px] bg-black/65 text-white opacity-80 group-hover:opacity-100 transition-opacity">
+                      <span className="absolute bottom-2.5 right-2.5 inline-flex items-center justify-center w-7 h-7 rounded-lg bg-black/65 text-white opacity-80 group-hover:opacity-100 transition-opacity">
                         <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
                       </span>
                     </button>
@@ -202,17 +202,17 @@ export function CaseStudyView({ project, lang, onBack, onSelect }: CaseStudyView
           aria-modal="true"
           aria-label={lightbox.alt[lang]}
           onClick={() => setLightbox(null)}
-          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 sm:p-8"
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-5xl w-full rounded-[3px] overflow-hidden bg-[#0e1319] border border-white/15 shadow-2xl"
+            className="relative max-w-5xl w-full rounded-2xl overflow-hidden bg-[#0e1319] border border-white/15 shadow-2xl"
           >
             <button
               type="button"
               onClick={() => setLightbox(null)}
               aria-label={lang === 'fr' ? 'Fermer l’aperçu' : 'Close preview'}
-              className="absolute top-3 right-3 z-10 min-w-[44px] min-h-[44px] rounded-[3px] bg-black/70 text-white flex items-center justify-center hover:bg-black/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="absolute top-3 right-3 z-10 min-w-[44px] min-h-[44px] rounded-xl bg-black/70 text-white flex items-center justify-center hover:bg-black/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <X className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -239,7 +239,7 @@ export function CaseStudyView({ project, lang, onBack, onSelect }: CaseStudyView
           role="tab"
           aria-selected={tab === 'story'}
           onClick={() => setTab('story')}
-          className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[3px] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+          className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
             tab === 'story'
               ? 'bg-primary text-primary-foreground'
               : 'glass text-muted-foreground hover:text-foreground'
@@ -254,7 +254,7 @@ export function CaseStudyView({ project, lang, onBack, onSelect }: CaseStudyView
           role="tab"
           aria-selected={tab === 'tech'}
           onClick={() => setTab('tech')}
-          className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-[3px] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+          className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
             tab === 'tech'
               ? 'bg-primary text-primary-foreground'
               : 'glass text-muted-foreground hover:text-foreground'
@@ -327,7 +327,7 @@ export function CaseStudyView({ project, lang, onBack, onSelect }: CaseStudyView
               {project.technical.stack.map((item) => (
                 <span
                   key={item}
-                  className="font-mono text-xs px-2.5 py-1 rounded-[3px] bg-muted text-foreground"
+                  className="font-mono text-xs px-2.5 py-1 rounded-full bg-muted text-foreground"
                 >
                   {item}
                 </span>
@@ -347,7 +347,7 @@ export function CaseStudyView({ project, lang, onBack, onSelect }: CaseStudyView
                 key={other.slug}
                 type="button"
                 onClick={() => onSelect(other.slug)}
-                className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-[3px]"
+                className="text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl"
               >
                 <GlassCard className="p-5 h-full" glow={other.glow}>
                   <span className="text-xs font-mono text-primary">{other.statusLabel[lang]}</span>
